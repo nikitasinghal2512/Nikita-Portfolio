@@ -114,7 +114,10 @@ export default function Home() {
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
               className="h-full w-full"
             >
-              <ProjectsView onNavigate={(tab) => setActiveTab(tab)} />
+              <ProjectsView
+                onNavigate={(tab) => setActiveTab(tab)}
+                onOpenCV={handleOpenCV}
+              />
             </motion.div>
           )}
 
