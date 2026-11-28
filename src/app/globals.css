@@ -145,3 +145,68 @@ body {
   outline: 2px solid var(--gold-hover);
   outline-offset: 2px;
 }
+
+/* Print Optimization for Academic Resume & Cover Letter */
+@media print {
+  @page {
+    margin: 15mm 15mm 15mm 15mm;
+    size: A4 portrait;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    overflow: visible !important;
+    height: auto !important;
+    width: auto !important;
+  }
+
+  /* Hide canvas, header, main view background, floating chat, and non-printable elements */
+  canvas,
+  header,
+  main,
+  #botpress-webchat,
+  .bpReset,
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-modal {
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    display: block !important;
+  }
+
+  .print-document {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* Force dark contrast on printable text */
+  .print-document * {
+    color: #111827 !important;
+    background-color: transparent !important;
+    border-color: #e5e7eb !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+
+  .print-document h1,
+  .print-document h2,
+  .print-document h3 {
+    color: #030712 !important;
+  }
+}

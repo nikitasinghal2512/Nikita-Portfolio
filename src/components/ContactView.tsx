@@ -2,10 +2,14 @@
 
 import React, { useState } from "react";
 import Button from "@/components/ui/Button";
-import { Send, CheckCircle2, AlertCircle, Copy, Check, ArrowUpRight, Loader2, Mail } from "lucide-react";
+import { Send, CheckCircle2, AlertCircle, Copy, Check, ArrowUpRight, Loader2, Mail, FileText } from "lucide-react";
 import ContactBackground from "./ContactBackground";
 
-export default function ContactView() {
+interface ContactViewProps {
+  onOpenCV?: (tab?: "resume" | "cover-letter") => void;
+}
+
+export default function ContactView({ onOpenCV }: ContactViewProps) {
   const targetEmail = "Nikita.26bbin0189@jecrcu.edu.in";
 
   const [formData, setFormData] = useState({
@@ -189,6 +193,24 @@ export default function ContactView() {
                   <ArrowUpRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--gold-hover)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </a>
               </div>
+
+              {/* Academic Credentials Button: Resume & Cover Letter */}
+              {onOpenCV && (
+                <button
+                  type="button"
+                  onClick={() => onOpenCV("resume")}
+                  className="w-full mt-3 p-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] hover:border-[var(--gold-hover)] hover:bg-[var(--bg-surface-elevated)] flex items-center justify-between group transition-all duration-200 cursor-pointer text-left shadow-xs"
+                  title="View Academic Resume & Cover Letter"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <FileText className="w-4 h-4 text-[var(--gold-hover)]" />
+                    <span className="text-[var(--text-primary)] font-medium text-xs sm:text-sm">Academic Resume & Cover Letter</span>
+                  </div>
+                  <span className="text-[11px] font-mono text-[var(--gold-hover)] uppercase tracking-wider group-hover:underline">
+                    View Documents →
+                  </span>
+                </button>
+              )}
             </div>
 
           </div>

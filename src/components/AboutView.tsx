@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { MapPin, GraduationCap, Building2, Calendar, BookOpen, ArrowRight, Mail } from "lucide-react";
+import { MapPin, GraduationCap, Building2, Calendar, BookOpen, ArrowRight, Mail, FileText } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { TabId } from "./Navbar";
 import { useTheme } from "@/context/ThemeContext";
@@ -9,6 +9,7 @@ import MicroscopeIllustration from "./MicroscopeIllustration";
 
 interface AboutViewProps {
   onNavigate: (tab: TabId) => void;
+  onOpenCV?: (tab?: "resume" | "cover-letter") => void;
 }
 
 interface DriftingCell {
@@ -34,7 +35,7 @@ interface CytologyParticle {
   phase: number;
 }
 
-export default function AboutView({ onNavigate }: AboutViewProps) {
+export default function AboutView({ onNavigate, onOpenCV }: AboutViewProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mouseRef = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 });
@@ -633,6 +634,31 @@ export default function AboutView({ onNavigate }: AboutViewProps) {
                     <span>Bioinformatics Tools</span>
                   </div>
                 </div>
+
+                {onOpenCV && (
+                  <div className="pt-4 mt-2 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-3">
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => onOpenCV("resume")}
+                      icon={<FileText className="w-3.5 h-3.5 text-[var(--gold-hover)]" />}
+                      iconPosition="left"
+                      className="text-xs"
+                    >
+                      Academic Resume / CV
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => onOpenCV("cover-letter")}
+                      icon={<Mail className="w-3.5 h-3.5 text-[var(--gold-hover)]" />}
+                      iconPosition="left"
+                      className="text-xs"
+                    >
+                      Research Cover Letter
+                    </Button>
+                  </div>
+                )}
               </div>
 
             </div>

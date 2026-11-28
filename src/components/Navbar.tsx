@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import Button from "@/components/ui/Button";
-import { Menu, X } from "lucide-react";
+import { Menu, X, FileText } from "lucide-react";
 import { motion } from "framer-motion";
 import { useTheme } from "@/context/ThemeContext";
 
@@ -12,9 +12,10 @@ export type TabId = "home" | "about" | "interests" | "education" | "projects" | 
 interface NavbarProps {
   activeTab: TabId;
   onTabChange: (tab: TabId) => void;
+  onOpenCV?: () => void;
 }
 
-export default function Navbar({ activeTab, onTabChange }: NavbarProps) {
+export default function Navbar({ activeTab, onTabChange, onOpenCV }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { theme } = useTheme();
   const isDark = theme === "dark";
@@ -77,8 +78,20 @@ export default function Navbar({ activeTab, onTabChange }: NavbarProps) {
         })}
       </nav>
 
-      {/* Right Controls: Global Theme Toggle */}
-      <div className="hidden sm:flex items-center">
+      {/* Right Controls: Resume & Cover Letter Trigger + Theme Toggle */}
+      <div className="hidden sm:flex items-center gap-3">
+        {onOpenCV && (
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={onOpenCV}
+            icon={<FileText className="w-3.5 h-3.5 text-[var(--gold-hover)]" />}
+            iconPosition="left"
+            className="text-xs font-sans tracking-wide border-[var(--border-subtle)] hover:border-[var(--gold-hover)]"
+          >
+            Resume & Cover Letter
+          </Button>
+        )}
         <ThemeToggle />
       </div>
 
@@ -131,6 +144,19 @@ export default function Navbar({ activeTab, onTabChange }: NavbarProps) {
                 </button>
               );
             })}
+
+            {onOpenCV && (
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenCV();
+                }}
+                className="mt-2 flex items-center justify-center gap-2 p-3 rounded-xl border border-[var(--gold-border)] bg-[var(--gold-glow)]/20 text-[var(--gold-active)] text-xs font-sans font-medium"
+              >
+                <FileText className="w-4 h-4 text-[var(--gold-hover)]" />
+                <span>Resume & Cover Letter</span>
+              </button>
+            )}
           </div>
         </div>
       )}

@@ -10,10 +10,18 @@ import EducationView from "@/components/EducationView";
 import ProjectsView from "@/components/ProjectsView";
 import SkillsView from "@/components/SkillsView";
 import ContactView from "@/components/ContactView";
+import CVModal from "@/components/CVModal";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<TabId>("home");
+  const [isCVOpen, setIsCVOpen] = useState(false);
+  const [cvDefaultTab, setCvDefaultTab] = useState<"resume" | "cover-letter">("resume");
+
+  const handleOpenCV = (tab: "resume" | "cover-letter" = "resume") => {
+    setCvDefaultTab(tab);
+    setIsCVOpen(true);
+  };
 
   // Refined directional & opacity transitions for view switching
   const tabVariants = {
@@ -31,6 +39,7 @@ export default function Home() {
       <Navbar
         activeTab={activeTab}
         onTabChange={(tab) => setActiveTab(tab)}
+        onOpenCV={() => handleOpenCV("resume")}
       />
 
       {/* Main Single Page Application Content Viewport */}
@@ -60,7 +69,10 @@ export default function Home() {
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
               className="h-full w-full"
             >
-              <AboutView onNavigate={(tab) => setActiveTab(tab)} />
+              <AboutView
+                onNavigate={(tab) => setActiveTab(tab)}
+                onOpenCV={handleOpenCV}
+              />
             </motion.div>
           )}
 
@@ -130,12 +142,18 @@ export default function Home() {
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
               className="h-full w-full"
             >
-              <ContactView />
+              <ContactView onOpenCV={handleOpenCV} />
             </motion.div>
           )}
         </AnimatePresence>
       </main>
 
+      {/* Academic Resume & Research Cover Letter Modal */}
+      <CVModal
+        isOpen={isCVOpen}
+        onClose={() => setIsCVOpen(false)}
+        defaultTab={cvDefaultTab}
+      />
     </div>
   );
 }
